@@ -69,7 +69,7 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 
 .panel .boton { margin-top: auto; }
 
 /* Nosotros: misión y visión como hojas de expediente sobre una franja de color */
-#nosotros { --t1: var(--azul); --t2: #856629; padding-block: clamp(56px, 6.5vw, 88px); background: var(--guinda); color: #fff; }
+#nosotros { --t1: var(--guinda); --t2: #856629; padding-block: clamp(56px, 6.5vw, 88px); background: var(--azul); color: #fff; }
 .declaracion { max-width: 940px; font-size: clamp(25px, 2.9vw, 38px); line-height: 1.18; font-weight: 500; }
 .hojas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 44px; }
 .hojas article { display: flex; flex-direction: column; align-items: flex-start; }
