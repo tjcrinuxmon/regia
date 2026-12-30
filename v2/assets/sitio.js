@@ -8,7 +8,29 @@ function abrir(si) {
 boton.addEventListener('click', () => abrir(!nav.classList.contains('abierta')));
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) abrir(false); });
 
-// Cada carpeta lleva al formulario con su especialidad ya elegida.
+// Pestañas de especialidades: clic o flechas del teclado.
+const fichas = [...document.querySelectorAll('[role="tab"]')];
+function elegir(ficha) {
+  fichas.forEach((f) => {
+    const si = f === ficha;
+    f.setAttribute('aria-selected', si);
+    f.tabIndex = si ? 0 : -1;
+    document.getElementById(f.getAttribute('aria-controls')).classList.toggle('activo', si);
+  });
+}
+fichas.forEach((f, i) => {
+  f.addEventListener('click', () => elegir(f));
+  f.addEventListener('keydown', (e) => {
+    const a = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: fichas.length - 1 }[e.key];
+    if (a === undefined) return;
+    e.preventDefault();
+    const otra = fichas[(a + fichas.length) % fichas.length];
+    elegir(otra);
+    otra.focus();
+  });
+});
+
+// Cada especialidad lleva al formulario con su especialidad ya elegida.
 document.querySelectorAll('[data-area]').forEach((a) => a.addEventListener('click', () => {
   document.getElementById('area').value = a.dataset.area;
 }));

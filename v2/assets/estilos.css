@@ -31,29 +31,16 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 
 .portada { padding-block: clamp(44px, 6vw, 80px) clamp(40px, 5vw, 64px); }
 .portada .entrada { margin-top: clamp(24px, 3vw, 36px); align-items: center; }
 
-/* Carpetas: cada una se monta sobre la anterior y deja ver su pestaña */
+/* Carpetas de las etapas: cada una se monta sobre la anterior */
 .archivo { padding-bottom: clamp(64px, 8vw, 104px); }
 .carpetas { --p: 200px; --alto: 42px; --n: 6; margin-top: 28px; }
 .etapas { --n: 5; --p: 130px; }
 .carpeta { position: relative; margin-top: calc(var(--alto) * -1); color: #fff; pointer-events: none; }
 .carpeta:first-child { margin-top: 0; }
-.carpeta summary { display: block; list-style: none; cursor: pointer; }
-.carpeta summary::-webkit-details-marker { display: none; }
-.carpeta summary > *, .dentro, .etapas .carpeta > * { pointer-events: auto; }
 .pestana { display: flex; align-items: center; width: var(--p); height: var(--alto); margin-left: calc(var(--i) * (100% - var(--p)) / var(--n)); padding: 0 20px; border-radius: 9px 9px 0 0; background: var(--c); font-size: 16px; font-weight: 600; white-space: nowrap; box-shadow: 0 -3px 10px rgb(10 25 35 / 0.22); }
 .frente { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 126px; padding: 20px 32px calc(20px + var(--alto)); background: var(--c); }
 .carpeta:last-child .frente { padding-bottom: 20px; min-height: 84px; }
 .titulo { font-size: clamp(21px, 2.5vw, 31px); line-height: 1.12; font-weight: 600; }
-.signo { position: relative; flex: none; width: 22px; height: 22px; }
-.signo::before, .signo::after { content: ""; position: absolute; inset: 9.5px 0; background: #fff; transition: transform 0.25s; }
-.signo::after { transform: rotate(90deg); }
-[open] .signo::after { transform: rotate(0); }
-[open] > summary .frente, .carpeta[open]:last-child .frente { min-height: 0; padding-bottom: 20px; }
-summary:hover .titulo { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-summary:focus-visible { outline: 0; }
-summary:focus-visible .frente { outline: 3px solid #fff; outline-offset: -8px; }
-.dentro { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; padding: 4px 32px calc(28px + var(--alto)); background: var(--c); }
-.carpeta:last-child .dentro { padding-bottom: 32px; }
 .dibujo { align-self: center; justify-self: center; width: min(210px, 100%); }
 .dibujo svg { display: block; width: 100%; height: auto; }
 .hoja { padding: 30px 32px 32px; background: var(--papel); color: var(--azul); display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
@@ -65,6 +52,21 @@ summary:focus-visible .frente { outline: 3px solid #fff; outline-offset: -8px; }
 .etapas .frente { justify-content: flex-start; gap: 12px 40px; }
 .etapas .titulo { flex: 0 0 38%; }
 .etapas .frente p { font-size: 18px; }
+
+/* Especialidades: pestañas al mismo nivel y un solo panel que cambia de color */
+.fichero { margin-top: 32px; }
+.fichas { display: flex; gap: 4px; }
+.fichas button { flex: 1 1 auto; white-space: nowrap; min-height: 56px; padding: 6px 8px; border: 0; border-radius: 9px 9px 0 0; background: var(--c); color: #fff; font: inherit; font-size: 16px; line-height: 1.2; font-weight: 600; cursor: pointer; }
+.fichas button > span { display: inline-block; padding: 5px 0; border-bottom: 3px solid transparent; }
+.fichas button:hover > span { border-color: rgb(255 255 255 / 0.5); }
+.fichas [aria-selected="true"] > span { border-color: #fff; }
+.fichas button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+/* Todos los paneles ocupan la misma celda: el alto no cambia al elegir otro */
+.paneles { display: grid; }
+.panel { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto 1fr; gap: 26px 32px; padding: 32px; background: var(--c); color: #fff; visibility: hidden; }
+.panel.activo { visibility: visible; }
+.panel .titulo { grid-column: 1 / -1; font-size: clamp(25px, 3vw, 38px); }
+.panel .boton { margin-top: auto; }
 
 /* Nosotros */
 #nosotros { padding-bottom: clamp(64px, 8vw, 112px); }
@@ -107,6 +109,9 @@ footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; 
 footer .ancho::before { content: ""; width: 100%; height: 1px; background: #4a6373; }
 footer strong { color: #fff; font-size: 19px; }
 
+@media (max-width: 1140px) {
+  .fichas .regia { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (max-width: 860px) {
   .menu { display: block; }
   nav { display: none; flex-direction: column; gap: 0; width: 100%; padding-top: 8px; }
@@ -117,10 +122,14 @@ footer strong { color: #fff; font-size: 19px; }
   .etapas .frente { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 600px) {
+  .fichero { margin-inline: -12px; }
+  .fichas { flex-wrap: wrap; padding-bottom: 4px; }
+  .fichas button { flex: 1 1 auto; min-height: 48px; padding-inline: 12px; border-radius: 4px; }
+  .panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 20px; padding: 24px 12px 12px; }
+  .panel .titulo { padding-inline: 8px; }
   .carpetas { --p: 172px; margin-inline: -12px; }
   .etapas { --p: 108px; }
   .frente { padding-inline: 20px; }
-  .dentro { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-inline: 12px; }
   .dibujo { justify-self: start; width: 116px; margin-left: 8px; }
   .hoja, .caratula { padding: 24px 20px; }
   .hoja p { font-size: 19px; }
