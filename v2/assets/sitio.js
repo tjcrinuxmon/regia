@@ -40,3 +40,22 @@ document.getElementById('formulario').addEventListener('submit', (e) => {
   e.preventDefault();
   document.getElementById('aviso').textContent = 'Esta es una propuesta: el formulario todavía no envía mensajes.';
 });
+
+// Etapas electorales: el mouse, el teclado o un toque muestran la explicación de una etapa a la vez.
+const linea = document.querySelector('.linea');
+if (linea) {
+  const etapas = [...linea.children];
+  const mostrar = (cual) => etapas.forEach((li) => {
+    li.classList.toggle('activa', li === cual);
+    li.querySelector('button').setAttribute('aria-expanded', li === cual);
+  });
+  linea.classList.add('viva');
+  etapas.forEach((li) => {
+    li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mostrar(li); });
+    li.querySelector('button').addEventListener('focus', () => mostrar(li));
+    li.querySelector('button').addEventListener('click', () => mostrar(li));
+  });
+  linea.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') mostrar(null); });
+  linea.addEventListener('focusout', (e) => { if (!linea.contains(e.relatedTarget)) mostrar(null); });
+  linea.addEventListener('keydown', (e) => { if (e.key === 'Escape') mostrar(null); });
+}
