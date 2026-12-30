@@ -32,7 +32,7 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 
 .portada .entrada { margin-top: clamp(24px, 3vw, 36px); align-items: center; }
 
 /* Carpetas de las etapas: cada una se monta sobre la anterior */
-.archivo { padding-bottom: clamp(64px, 8vw, 104px); }
+.archivo { padding-block: clamp(56px, 6.5vw, 88px) clamp(64px, 8vw, 104px); }
 .carpetas { --p: 200px; --alto: 42px; --n: 6; margin-top: 28px; }
 .etapas { --n: 5; --p: 130px; }
 .carpeta { position: relative; margin-top: calc(var(--alto) * -1); color: #fff; pointer-events: none; }
@@ -68,11 +68,16 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 
 .panel .titulo { grid-column: 1 / -1; font-size: clamp(25px, 3vw, 38px); }
 .panel .boton { margin-top: auto; }
 
-/* Nosotros */
-#nosotros { padding-bottom: clamp(64px, 8vw, 112px); }
-.declaracion { font-size: clamp(25px, 2.9vw, 38px); line-height: 1.18; font-weight: 500; }
-.notas h2 { font-size: 20px; letter-spacing: 0; }
-.notas p { margin: 4px 0 26px; color: var(--texto); max-width: 460px; }
+/* Nosotros: misión y visión como hojas de expediente sobre una franja de color */
+#nosotros { --t1: var(--azul); --t2: #856629; padding-block: clamp(56px, 6.5vw, 88px); background: var(--guinda); color: #fff; }
+.declaracion { max-width: 940px; font-size: clamp(25px, 2.9vw, 38px); line-height: 1.18; font-weight: 500; }
+.hojas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 44px; }
+.hojas article { display: flex; flex-direction: column; align-items: flex-start; }
+.hojas h2 { display: flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 9px 9px 0 0; background: var(--c); color: #fff; font-size: 18px; letter-spacing: 0; }
+.hojas p { flex: 1; width: 100%; padding: 28px 28px 32px; border-top: 6px solid var(--c); background: var(--papel); color: var(--azul); font-size: clamp(20px, 1.9vw, 24px); line-height: 1.35; }
+.quienes { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-top: 36px; }
+.quienes h2 { font-size: 20px; letter-spacing: 0; }
+.quienes p { font-size: 19px; }
 
 /* Método: el expediente crece en cada paso */
 .metodo { padding-block: clamp(60px, 7vw, 96px); background: var(--claro); }
@@ -122,6 +127,8 @@ footer strong { color: #fff; font-size: 19px; }
   .etapas .frente { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 600px) {
+  .hojas { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 32px; }
+  .hojas p { padding: 22px 20px 24px; }
   .fichero { margin-inline: -12px; }
   .fichas { flex-wrap: wrap; padding-bottom: 4px; }
   .fichas button { flex: 1 1 auto; min-height: 48px; padding-inline: 12px; border-radius: 4px; }
