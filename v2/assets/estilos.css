@@ -31,15 +31,8 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 
 .portada { padding-block: clamp(44px, 6vw, 80px) clamp(40px, 5vw, 64px); }
 .portada .entrada { margin-top: clamp(24px, 3vw, 36px); align-items: center; }
 
-/* Carpetas de las etapas: cada una se monta sobre la anterior */
 .archivo { padding-block: clamp(56px, 6.5vw, 88px) clamp(64px, 8vw, 104px); }
-.carpetas { --p: 200px; --alto: 42px; --n: 6; margin-top: 28px; }
-.etapas { --n: 5; --p: 130px; }
-.carpeta { position: relative; margin-top: calc(var(--alto) * -1); color: #fff; pointer-events: none; }
-.carpeta:first-child { margin-top: 0; }
 .pestana { display: flex; align-items: center; width: var(--p); height: var(--alto); margin-left: calc(var(--i) * (100% - var(--p)) / var(--n)); padding: 0 20px; border-radius: 9px 9px 0 0; background: var(--c); font-size: 16px; font-weight: 600; white-space: nowrap; box-shadow: 0 -3px 10px rgb(10 25 35 / 0.22); }
-.frente { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 126px; padding: 20px 32px calc(20px + var(--alto)); background: var(--c); }
-.carpeta:last-child .frente { padding-bottom: 20px; min-height: 84px; }
 .titulo { font-size: clamp(21px, 2.5vw, 31px); line-height: 1.12; font-weight: 600; }
 .dibujo { align-self: center; justify-self: center; width: min(210px, 100%); }
 .dibujo svg { display: block; width: 100%; height: auto; }
@@ -49,9 +42,6 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 
 .hoja li { break-inside: avoid; padding: 9px 0; border-bottom: 1px solid #b9c3c9; font-weight: 500; }
 .duda { margin-top: 32px; font-size: 20px; }
 .duda a { font-weight: 600; }
-.etapas .frente { justify-content: flex-start; gap: 12px 40px; }
-.etapas .titulo { flex: 0 0 38%; }
-.etapas .frente p { font-size: 18px; }
 
 /* Especialidades: pestañas al mismo nivel y un solo panel que cambia de color */
 .fichero { margin-top: 32px; }
@@ -67,6 +57,18 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 
 .panel.activo { visibility: visible; }
 .panel .titulo { grid-column: 1 / -1; font-size: clamp(25px, 3vw, 38px); }
 .panel .boton { margin-top: auto; }
+
+/* Etapas electorales: línea de tiempo con la jornada como momento central */
+.proceso { padding-block: clamp(56px, 6.5vw, 88px); background: var(--guinda); color: #fff; }
+.linea { --g: 24px; --eje: 88px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--g); margin-top: 36px; }
+.linea li { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.linea li:not(:last-child)::before { content: ""; position: absolute; top: calc(var(--eje) / 2 - 1.5px); left: 0; width: calc(100% + var(--g)); height: 3px; background: #d9b3be; }
+.nodo { position: relative; display: grid; place-items: center; width: 52px; height: 52px; margin-block: calc((var(--eje) - 52px) / 2); border: 3px solid #d9b3be; border-radius: 50%; background: var(--guinda); font-size: 21px; font-weight: 650; line-height: 1; }
+.linea h3 { font-size: 21px; margin-bottom: 8px; }
+.central .nodo { width: var(--eje); height: var(--eje); margin-block: 0; border-color: #fff; background: #fff; color: var(--guinda); font-size: 42px; }
+.central .texto { flex: 1; padding: 22px 22px 24px; background: #fff; color: var(--azul); }
+.central h3 { font-size: 25px; }
+.central svg { display: block; width: 96px; margin-top: 22px; }
 
 /* Nosotros: misión y visión como hojas de expediente sobre una franja de color */
 #nosotros { --t1: var(--guinda); --t2: #856629; padding-block: clamp(56px, 6.5vw, 88px); background: var(--azul); color: #fff; }
@@ -90,7 +92,7 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 
 .valores p { margin-top: 18px; font-size: 19px; max-width: 480px; }
 .valores li { font-size: clamp(21px, 2.2vw, 27px); line-height: 1.25; font-weight: 500; padding-bottom: 20px; }
 
-.cobertura { padding-block: 0 clamp(64px, 8vw, 104px); }
+.cobertura { padding-block: clamp(56px, 6.5vw, 88px) clamp(64px, 8vw, 104px); }
 .cobertura .dos { margin-top: 32px; }
 .cobertura h3 { font-size: 18px; color: var(--texto); margin-bottom: 10px; }
 .cobertura li { font-size: clamp(28px, 4vw, 50px); line-height: 1.14; font-weight: 600; font-stretch: 116%; letter-spacing: -0.02em; }
@@ -117,6 +119,16 @@ footer strong { color: #fff; font-size: 19px; }
 @media (max-width: 1140px) {
   .fichas .regia { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+@media (max-width: 1040px) {
+  .linea { --eje: 72px; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 640px; }
+  .linea li { flex-direction: row; gap: 20px; padding-bottom: 34px; }
+  .linea li:last-child { padding-bottom: 0; }
+  .linea li:not(:last-child)::before { top: 0; left: calc(var(--eje) / 2 - 1.5px); width: 3px; height: 100%; }
+  .linea li:first-child::before { top: 20px; height: calc(100% - 20px); }
+  .nodo { flex: none; margin: 0 calc((var(--eje) - 52px) / 2); }
+  .central .nodo { margin: 0; }
+  .texto { flex: 1; padding-top: 11px; }
+}
 @media (max-width: 860px) {
   .menu { display: block; }
   nav { display: none; flex-direction: column; gap: 0; width: 100%; padding-top: 8px; }
@@ -124,7 +136,6 @@ footer strong { color: #fff; font-size: 19px; }
   nav a { min-height: 50px; font-size: 18px; border-top: 1px solid #cfd6da; }
   .metodo ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dos { grid-template-columns: minmax(0, 1fr); }
-  .etapas .frente { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 600px) {
   .hojas { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 32px; }
@@ -134,9 +145,6 @@ footer strong { color: #fff; font-size: 19px; }
   .fichas button { flex: 1 1 auto; min-height: 48px; padding-inline: 12px; border-radius: 4px; }
   .panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 20px; padding: 24px 12px 12px; }
   .panel .titulo { padding-inline: 8px; }
-  .carpetas { --p: 172px; margin-inline: -12px; }
-  .etapas { --p: 108px; }
-  .frente { padding-inline: 20px; }
   .dibujo { justify-self: start; width: 116px; margin-left: 8px; }
   .hoja, .caratula { padding: 24px 20px; }
   .hoja p { font-size: 19px; }
@@ -147,6 +155,4 @@ footer strong { color: #fff; font-size: 19px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .carpeta { animation: guardar 0.6s calc(var(--i) * 60ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-  @keyframes guardar { from { transform: translateY(48px); } }
 }
